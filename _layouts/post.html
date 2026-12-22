@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="post">
+<a class="back" href="{{ '/' | relative_url }}">← Semua artikel</a>
+<p class="meta">{{ page.date | date: "%d %b %Y" }}{% if page.categories.size > 0 %} · {{ page.categories | join: ' / ' | escape }}{% endif %}</p>
+<h1>{{ page.title | escape }}</h1>
+{% if page.description %}<p class="intro">{{ page.description | escape }}</p>{% endif %}
+<div class="prose">{{ content }}</div>
+</article>

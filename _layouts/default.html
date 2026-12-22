@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+<meta name="description" content="{{ site.description | escape }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body><header class="site-header"><div class="header-inner"><a class="brand" href="{{ '/' | relative_url }}">Dhany Irfansyah<span>.</span></a><nav aria-label="Menu utama"><a href="{{ '/' | relative_url }}">Artikel</a><a href="{{ '/karya/' | relative_url }}">Karya</a><a href="{{ '/tentang/' | relative_url }}">Tentang</a></nav></div></header>
+<main class="container">{{ content }}</main><footer><div class="footer-inner"><span>© {{ site.time | date: '%Y' }} Dhany Irfansyah</span><a href="{{ '/' | relative_url }}">Kembali ke beranda</a></div></footer>
+</body></html>

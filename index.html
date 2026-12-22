@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<section class="welcome"><p class="eyebrow">Personal journal</p><h1>Catatan &amp; karya.</h1><p>Ruang berbagi gagasan, cerita, musik, budaya, dan teknologi.</p></section>
+<section class="listing"><div class="section-title"><h2>Artikel terbaru</h2><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Cari artikel..." aria-label="Cari artikel"></label></div>
+<div class="articles" id="articles">
+{% for post in site.posts %}
+<article class="entry" data-entry><p class="meta">{{ post.date | date: "%d %b %Y" }}{% if post.categories.size > 0 %} · {{ post.categories | join: ' / ' | escape }}{% endif %}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 36 | escape }}</p><a class="more" href="{{ post.url | relative_url }}">Baca artikel →</a></article>
+{% endfor %}
+</div><p id="empty" hidden>Artikel tidak ditemukan.</p></section>
+<script>
+const search=document.getElementById('query'), entries=[...document.querySelectorAll('[data-entry]')],empty=document.getElementById('empty');
+search.addEventListener('input',()=>{const q=search.value.toLocaleLowerCase('id').trim();let count=0;for(const entry of entries){entry.hidden=!entry.textContent.toLocaleLowerCase('id').includes(q);if(!entry.hidden)count++}empty.hidden=count>0});
+</script>

@@ -1,0 +1,8 @@
+title: Dhany Irfansyah
+description: "Notes on culture, creativity and technology."
+lang: id
+timezone: America/Chicago
+markdown: kramdown
+permalink: /artikel/:year/:month/:day/:title/
+exclude:
+  - README.md
